@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิกิชุมชน - แบ่งปันความรู้ร่วมกัน</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a69bd);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .wiki-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .upload-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #4a69bd;
+            color: #2c3e50;
+        }
+        
+        .wiki-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            min-height: 300px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .editor-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            margin-bottom: 15px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #4a69bd;
+            box-shadow: 0 0 0 3px rgba(74, 105, 189, 0.2);
+        }
+        
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .format-btn {
+            background: #e9ecef;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .format-btn:hover {
+            background: #4a69bd;
+            color: white;
+        }
+        
+        .action-btn {
+            background: #4a69bd;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            background: #2c3e50;
+        }
+        
+        .upload-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .file-input-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .file-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px dashed #4a69bd;
+            border-radius: 8px;
+            background: #f0f4ff;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .delete-btn:hover {
+            background: rgba(255, 0, 0, 0.9);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: #4a69bd;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .toolbar {
+                justify-content: center;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>วิกิชุมชน</h1>
+            <p class="tagline">แบ่งปันความรู้และรูปภาพร่วมกัน</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="wiki-section">
+                <h2 class="section-title">เนื้อหาวิกิ</h2>
+                <div class="wiki-content" id="wikiContent">
+                    <!-- เนื้อหาวิกิจะแสดงที่นี่ -->
+                    <h3>ยินดีต้อนรับสู่วิกิชุมชน</h3>
+                    <p>นี่คือพื้นที่สำหรับแบ่งปันความรู้และรูปภาพร่วมกัน คุณสามารถแก้ไขเนื้อหาด้านล่างและอัปโหลดรูปภาพได้</p>
+                    <p>ข้อมูลจะถูกบันทึกในเบราว์เซอร์ของคุณเอง ดังนั้นแม้ปิดเบราว์เซอร์แล้วเปิดใหม่ ข้อมูลก็จะยังอยู่</p>
+                </div>
+                
+                <h2 class="section-title">แก้ไขเนื้อหา</h2>
+                <div class="editor-container">
+                    <div class="toolbar">
+                        <button class="format-btn" onclick="formatText('bold')"><b>ตัวหนา</b></button>
+                        <button class="format-btn" onclick="formatText('italic')"><i>ตัวเอียง</i></button>
+                        <button class="format-btn" onclick="formatText('underline')"><u>ขีดเส้นใต้</u></button>
+                        <button class="format-btn" onclick="formatText('link')">เพิ่มลิงก์</button>
+                        <button class="format-btn" onclick="formatText('image')">แทรกรูป</button>
+                    </div>
+                    <textarea id="wikiEditor" placeholder="เขียนเนื้อหาของคุณที่นี่..."></textarea>
+                    <button class="action-btn" onclick="saveContent()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H9.5a1 1 0 0 0-1 1v7.293l2.646-2.647a.5.5 0 0 1 .708.708l-3.5 3.5a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L7.5 9.293V2a2 2 0 0 1 2-2H14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h2.5a.5.5 0 0 1 0 1H2z"/>
+                        </svg>
+                        บันทึกเนื้อหา
+                    </button>
+                </div>
+            </div>
+            
+            <div class="upload-section">
+                <h2 class="section-title">อัปโหลดรูปภาพ</h2>
+                <div class="upload-container">
+                    <div class="file-input-container">
+                        <input type="file" id="imageUpload" accept="image/*" multiple class="file-input">
+                    </div>
+                    <button class="action-btn" onclick="uploadImage()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/>
+                        </svg>
+                        อัปโหลดรูปภาพ
+                    </button>
+                    
+                    <h3 style="margin-top: 20px;">รูปภาพทั้งหมด</h3>
+                    <div class="gallery" id="imageGallery">
+                        <!-- รูปภาพจะแสดงที่นี่ -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 วิกิชุมชน - สร้างขึ้นเพื่อการเรียนรู้และแบ่งปัน</p>
+            <p>ข้อมูลจะถูกเก็บในเบราว์เซอร์ของคุณเอง</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">ดำเนินการเสร็จสิ้น!</div>
+
+    <script>
+        // ฟังก์ชันแสดงการแจ้งเตือน
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // ฟังก์ชันสำหรับการโหลดและบันทึกเนื้อหา
+        function loadContent() {
+            const savedContent = localStorage.getItem('wikiContent');
+            if (savedContent) {
+                document.getElementById('wikiContent').innerHTML = savedContent;
+                document.getElementById('wikiEditor').value = stripHtml(savedContent);
+            }
+        }
+        
+        function saveContent() {
+            const content = document.getElementById('wikiEditor').value;
+            // แปลงข้อความให้เป็น HTML อย่างง่าย
+            const htmlContent = content
+                .replace(/\n/g, '<br>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>');
+            
+            localStorage.setItem('wikiContent', htmlContent);
+            document.getElementById('wikiContent').innerHTML = htmlContent;
+            showNotification('บันทึกเนื้อหาเรียบร้อยแล้ว!');
+        }
+        
+        function stripHtml(html) {
+            const tmp = document.createElement("div");
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || "";
+        }
+        
+        // ฟังก์ชันสำหรับการจัดรูปแบบข้อความ
+        function formatText(type) {
+            const textarea = document.getElementById('wikiEditor');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            let newText = '';
+            
+            switch(type) {
+                case 'bold':
+                    newText = `**${selectedText}**`;
+                    break;
+                case 'italic':
+                    newText = `*${selectedText}*`;
+                    break;
+                case 'underline':
+                    newText = `__${selectedText}__`;
+                    break;
+                case 'link':
+                    newText = `[${selectedText}](URL)`;
+                    break;
+                case 'image':
+                    newText = `![${selectedText}]()`;
+                    break;
+                default:
+                    return;
+            }
+            
+            textarea.value = textarea.value.substring(0, start) + newText + textarea.value.substring(end);
+            textarea.focus();
+            textarea.setSelectionRange(start, start + newText.length);
+        }
+        
+        // ฟังก์ชันสำหรับการอัปโหลดและแสดงรูปภาพ
+        function uploadImage() {
+            const input = document.getElementById('imageUpload');
+            if (input.files.length === 0) {
+                showNotification('กรุณาเลือกไฟล์รูปภาพก่อน');
+                return;
+            }
+            
+            const images = JSON.parse(localStorage.getItem('wikiImages') || '[]');
+            
+            for (let i = 0; i < input.files.length; i++) {
+                const file = input.files[i];
+                
+                // ตรวจสอบขนาดไฟล์ (จำกัดไว้ที่ 2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                    showNotification(`ไฟล์ ${file.name} ใหญ่เกินไป (ต้องไม่เกิน 2MB)`);
+                    continue;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    images.push({
+                        src: e.target.result,
+                        name: file.name,
+                        uploadedAt: new Date().toLocaleString('th-TH')
+                    });
+                    
+                    localStorage.setItem('wikiImages', JSON.stringify(images));
+                    updateGallery();
+                }
+                
+                reader.readAsDataURL(file);
+            }
+            
+            showNotification('อัปโหลดรูปภาพเรียบร้อยแล้ว!');
+            input.value = ''; // ล้าง input
+        }
+        
+        function updateGallery() {
+            const gallery = document.getElementById('imageGallery');
+            const images = JSON.parse(localStorage.getItem('wikiImages') || '[]');
+            
+            gallery.innerHTML = '';
+            
+            if (images.length === 0) {
+                gallery.innerHTML = '<p>ยังไม่มีรูปภาพ</p>';
+                return;
+            }
+            
+            images.forEach((img, index) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                
+                const imgElement = document.createElement('img');
+                imgElement.src = img.src;
+                imgElement.alt = img.name;
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.innerHTML = '×';
+                deleteBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    deleteImage(index);
+                };
+                
+                item.appendChild(imgElement);
+                item.appendChild(deleteBtn);
+                gallery.appendChild(item);
+            });
+        }
+        
+        function deleteImage(index) {
+            const images = JSON.parse(localStorage.getItem('wikiImages') || '[]');
+            images.splice(index, 1);
+            localStorage.setItem('wikiImages', JSON.stringify(images));
+            updateGallery();
+            showNotification('ลบรูปภาพเรียบร้อยแล้ว');
+        }
+        
+        // โหลดเนื้อหาและรูปภาพเมื่อหน้าเว็บโหลดเสร็จ
+        window.onload = function() {
+            loadContent();
+            updateGallery();
+            
+            // โหลดเนื้อหาโดยอัตโนมัติทุก 10 วินาที
+            setInterval(loadContent, 10000);
+            
+            // บันทึกอัตโนมัติทุก 30 วินาที
+            setInterval(saveContent, 30000);
+        };
+        
+        // บันทึกเนื้อหาก่อนปิดหน้าเว็บ
+        window.addEventListener('beforeunload', function() {
+            saveContent();
+        });
+    </script>
+</body>
+</html>
